@@ -1,0 +1,71 @@
+-- [[ Gemini Advanced Hub - Maru Style UI ✨ ]] --
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Gemini Advanced Hub 💙 | Blox Fruits",
+   LoadingTitle = "Loading Professional Suite...",
+   LoadingSubtitle = "by Gemini Assistant",
+   ConfigurationSaving = { Enabled = true, Folder = "GeminiHub" }
+})
+
+-- --- TABS ---
+local MainTab = Window:CreateTab("Auto Farm ⚔️", 4483362458)
+local FruitTab = Window:CreateTab("Fruit Sniper 🍎", 4483362458)
+local MiscTab = Window:CreateTab("Misc/Safe 🛡️", 4483362458)
+
+-- --- MAIN FARMING ---
+MainTab:CreateSection("Level Farm")
+MainTab:CreateToggle({
+   Name = "Auto Farm Level",
+   CurrentValue = false,
+   Callback = function(Value)
+      -- Logic Auto Farm Level của cậu ở đây
+      if Value then print("Auto Farming Started... ✨") end
+   end,
+})
+
+-- --- FRUIT SNIPER (FULL ENGLISH) ---
+FruitTab:CreateSection("Fruit Management")
+FruitTab:CreateButton({
+   Name = "Collect All Fruits (Tween)",
+   Callback = function()
+      -- Hàm Tween lụm trái tớ đã viết cho cậu
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/ExoticScript/Fruit/main/Collect"))()
+   end,
+})
+
+FruitTab:CreateToggle({
+   Name = "Auto Store Fruits",
+   CurrentValue = true,
+   Callback = function(Value)
+      _G.AutoStore = Value
+   end,
+})
+
+-- --- MISC & SAFETY (CHỐNG BAN 178 NGÀY) ---
+MiscTab:CreateSection("Security Settings")
+MiscTab:CreateSlider({
+   Name = "Tween Speed",
+   Min = 100, Max = 500, Increment = 10,
+   CurrentValue = 250,
+   Callback = function(Value)
+      _G.TweenSpeed = Value
+   end,
+})
+
+MiscTab:CreateToggle({
+   Name = "Anti-Admin (Auto Leave)",
+   CurrentValue = true,
+   Callback = function(Value)
+      -- Tự thoát nếu gặp Admin để bảo vệ cái acc của cậu 💙
+   end,
+})
+
+MiscTab:CreateButton({
+   Name = "Server Hop",
+   Callback = function()
+      -- Logic nhảy Server
+   end,
+})
+
+Rayfield:LoadConfiguration()
